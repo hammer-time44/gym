@@ -334,24 +334,10 @@ footer p{margin:0;font-size:13px}
 }
 #v-log{grid-template-columns:1fr 1.1fr 1fr;align-items:start;gap:22px 16px}
 #form{display:contents}
-.overview,.split-pick{grid-column:1/-1}
-.overview{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.overview>div,.picker,.latest,.card,.day,.chip,.split-pick button,.stat{
+.split-pick{grid-column:1/-1}
+.picker,.latest,.card,.day,.chip,.split-pick button,.stat{
  background:var(--panel);border:1px solid var(--line);box-shadow:var(--edge);border-radius:var(--r)
 }
-.overview>div{display:flex;flex-direction:column;justify-content:space-between;align-items:start;padding:20px 24px;min-height:154px;font-weight:600;color:var(--mute)}
-.overview strong{font-size:clamp(32px,3.6vw,50px);letter-spacing:-.06em;color:var(--ink);line-height:1.1;overflow-wrap:anywhere}
-.overview small{display:block;color:var(--mute);font-size:14px;font-weight:500}
-.overview .days{flex-direction:row;align-items:center;justify-content:center;gap:18px;background:linear-gradient(135deg,#141415,#060606);color:var(--ink)}
-.days small{margin-top:3px}
-.ring{position:relative;width:46%;max-width:108px;display:grid;place-items:center}
-.ring svg:first-child{width:100%;height:auto;stroke:#363637;stroke-width:9;transform:rotate(-90deg)}
-#arc{stroke:var(--sl);filter:drop-shadow(0 0 4px #80dc7759)}
-.ring strong{position:absolute;font-size:clamp(20px,2vw,28px)}
-#bars{display:flex;justify-content:space-around;width:100%;align-items:end;font-size:11px}
-#bars div{text-align:center}
-#bars b{font-size:12px}
-#bars i{display:block;width:23px;border-radius:14px;margin:4px auto;background:linear-gradient(#fff3,transparent),var(--c);box-shadow:0 3px 10px color-mix(in srgb,var(--c) 30%,transparent),inset 0 1px 1px #fff9}
 .split-pick{display:flex;gap:10px}
 .split-pick button{height:auto;min-height:48px;flex-direction:row;align-items:center;justify-content:center;padding:8px 15px;gap:10px;border-radius:50px}
 .split-pick b{font-size:15px;letter-spacing:-.025em}
@@ -398,9 +384,6 @@ footer p{margin:0;font-size:13px}
 @media(min-width:761px) and (max-width:1080px){
  #v-log{grid-template-columns:1fr 1.1fr}
  .latest{grid-column:1/-1}
- .overview>div{padding:16px;min-height:138px}
- .overview,.overview .days{gap:8px}
- .overview span{font-size:13px}
  .split-pick button{padding:8px 12px}
 }
 @media(max-width:760px){
@@ -412,14 +395,6 @@ footer p{margin:0;font-size:13px}
  .tabs a{border:0}
  .tabs a[aria-current] svg{filter:drop-shadow(0 0 6px #87da8177)}
  #v-log{grid-template-columns:1fr;gap:13px}
- .overview{grid-template-columns:1.55fr 1fr 1fr;gap:6px}
- .overview>div{min-height:84px;padding:10px;align-items:center;border-radius:19px;font-size:12px}
- .overview .distribution{display:none}
- .overview .days{gap:7px;padding:7px}
- .overview small{font-size:11px}
- .overview strong{font-size:23px}
- .ring{width:45%;max-width:64px}
- .ring strong{font-size:16px}
  .split-pick{gap:6px;display:grid}
  .split-pick button{border-radius:18px;display:grid;grid-template-columns:auto 1fr;gap:3px 6px;padding:9px 5px;text-align:center;justify-items:center}
  .split-pick button i{height:8px;width:8px;grid-column:1;grid-row:2;justify-self:end}
@@ -442,11 +417,6 @@ footer p{margin:0;font-size:13px}
  footer p{order:3;width:100%}
 }
 @media(max-width:374px){
- .overview>div{padding:7px}
- .overview .days{flex-direction:column;gap:2px;text-align:center}
- .days small{display:inline;margin-left:3px;font-size:10px}
- .days span{font-size:10px}
- .ring{width:46px}
  .split-pick button{padding-inline:2px}
  .split-pick button b{font-size:11px}
  .picker,.entry{padding:10px}
@@ -456,9 +426,7 @@ footer p{margin:0;font-size:13px}
 .split-pick button[aria-pressed=true] i{background:var(--c)}
 .split-pick button[aria-pressed=true] b{color:var(--ink)}
 .split-pick button[aria-pressed=true] span{color:#eff0f4}
-#volume{font-size:clamp(27px,3.4vw,48px)}
 @media(max-width:760px){
- #volume{font-size:clamp(17px,5vw,23px)}
  #exPick .chip[aria-pressed=true]{font-weight:600}
 }
 
@@ -651,7 +619,10 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 */
 @media(max-width:760px){
- #splitPick button i{grid-column:1/-1;justify-self:center}
+ #splitPick{grid-template-columns:1.22fr 1.16fr 1fr}
+ #splitPick button{display:flex;flex-flow:row nowrap;align-items:center;justify-content:center;gap:7px;padding-inline:3px}
+ #splitPick button i{flex:none}
+ #splitPick button b{white-space:nowrap;font-size:clamp(11px,3.45vw,15px)}
 }
 </style>
 </head>
@@ -668,12 +639,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div id="banner"></div>
 
   <section id="v-log" class="stack" hidden>
-    <div class="overview" aria-label="Workout summary" role="group">
-      <div class="days"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle id="arc" cx="50" cy="50" r="44" pathLength="7"/></svg><strong id="days"></strong></div><span>Active days<small>This week</small></span></div>
-      <div><span>Sets</span><strong id="setSum"></strong><small>Today</small></div>
-      <div><span>Volume</span><strong id="volume"></strong><small>Today · kg</small></div>
-      <div class="distribution"><span>Exercises by split</span><div id="bars"></div></div>
-    </div>
     <form id="form" autocomplete="off">
       <div class="split-pick" id="splitPick" role="group" aria-label="Workout split"></div>
       <div class="picker"><h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m3-8v12m3-10v8m0-4h8m0-4v8m3-10v12m3-8v4"/></svg>Exercise</h2>
@@ -1020,21 +985,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       $('#banner').innerHTML=has?'<div class="banner"><span>Sample entries are showing. They are not your lifts.</span><button class="btn ghost" id="clr">Clear samples</button></div>':'';
       if(has)$('#clr').onclick=clearSamples;
     }
-    function updateSummary(){
-      const now=new Date(),today=todayStr();
-      now.setDate(now.getDate()-(now.getDay()+6)%7);
-      now.setHours(0,0,0,0);
-      const days=new Set(entries.filter(e=>e.date<=today&&parse(e.date)>=now).map(e=>e.date)).size;
-      const logged=entries.filter(e=>e.date===today);
-      $('#days').textContent=days+'/7';
-      $('#arc').setAttribute('stroke-dasharray',days+' 7');
-      $('#arc').style.opacity=days?1:0;
-      $('#setSum').textContent=logged.reduce((n,e)=>n+e.sets,0);
-      $('#volume').textContent=logged.reduce((n,e)=>n+vol(e),0).toLocaleString('en-IN',{maximumFractionDigits:1});
-      const counts=KEYS.map(k=>SPLITS[k].groups.flatMap(g=>g[1]).length);
-      $('#bars').innerHTML=KEYS.map((k,i)=>`<div class="${k}" title="${esc(SPLITS[k].name)}"><i style="height:${counts[i]*7}px"></i>${SPLITS[k].short}</div>`).join('');
-    }
-    function renderAll(){updateSummary();renderBanner();lastHint();recent();renderHistory();renderAnalysis();
+    function renderAll(){renderBanner();lastHint();recent();renderHistory();renderAnalysis();
       const s=sessions();$('#subline').textContent=entries.length?`${entries.length} entries · ${s.length} sessions · last noted ${full(entries[entries.length-1].date)}`:'Chest & tricep · Back & bicep · Shoulder'}
     function route(){
       const t=['log','history','analysis'].includes(location.hash.slice(1))?location.hash.slice(1):'log';
