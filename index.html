@@ -1,5 +1,5 @@
 <title>Lift ledger</title>
-<meta name="claude:search" content="A personal gym logbook for a three-way split: chest and tricep, back and bicep, shoulder and leg. Log exercise, weight, sets and reps with the date you noted it, browse a history that shows the weekday of each entry, and read an analysis of progress ordered by entry number instead of calendar date. Also called a workout tracker or strength log.">
+<meta name="claude:search" content="A personal gym logbook for a three-way split: chest and tricep, back and bicep, shoulder. Log exercise, weight, sets and reps with the date you noted it, browse a history that shows the weekday of each entry, and read an analysis of progress ordered by entry number instead of calendar date. Also called a workout tracker or strength log.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -26,13 +26,14 @@ h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:800;letter-spacing:.0
 h1{font-size:2.4rem;line-height:1}
 h2{font-size:1.5rem;line-height:1.1}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.label{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.label{font-size:.85rem;color:var(--mute);font-weight:600}
 header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 header.top p{margin:6px 0 0;color:var(--mute);font-size:.9rem}
 nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
 nav.tabs a{padding:10px 14px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
 nav.tabs a[aria-current="page"]{color:var(--ink);border-color:var(--ink)}
 nav.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.row:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chip{min-height:40px}summary{cursor:pointer;color:var(--mute);font-weight:600}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
 .stack{display:grid;gap:16px}
 .split-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -81,7 +82,7 @@ nav.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-v
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:.78rem;line-height:1.35;white-space:nowrap;transform:translate(-50%,-110%);z-index:3}
 .tip b{font-family:var(--f-mono);font-weight:500}
 table.ex{width:100%;border-collapse:collapse;font-size:.88rem}
-table.ex th{text-align:left;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.ex th{text-align:left;font-size:.7rem;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
 table.ex td{padding:9px 8px;border-bottom:1px solid var(--soft);vertical-align:middle}
 table.ex tr.pick{cursor:pointer}
 table.ex tr.pick:hover td,table.ex tr.on td{background:var(--soft)}
@@ -111,7 +112,7 @@ table.ex tr.pick:hover td,table.ex tr.on td{background:var(--soft)}
   <header class="top">
     <div>
       <h1>Lift ledger</h1>
-      <p id="subline">Chest &amp; tricep · Back &amp; bicep · Shoulder &amp; leg</p>
+      <p id="subline">Chest &amp; tricep · Back &amp; bicep · Shoulder</p>
     </div>
     <span class="label" id="storeMode"></span>
   </header>
@@ -125,13 +126,11 @@ table.ex tr.pick:hover td,table.ex tr.on td{background:var(--soft)}
   <section id="v-log" class="stack" hidden>
     <form id="form" class="card stack" autocomplete="off">
       <div>
-        <div class="label" style="margin-bottom:8px">Today's split</div>
         <div class="split-pick" id="splitPick"></div>
       </div>
       <div class="field">
-        <label class="label" for="ex">Exercise</label>
-        <input id="ex" list="exlist" placeholder="Pick or type an exercise" required>
-        <datalist id="exlist"></datalist>
+        <div id="exPick" class="stack" style="gap:12px"></div>
+        <input id="ex" type="hidden">
         <div class="hint" id="last"></div>
       </div>
       <div class="field">
@@ -142,13 +141,15 @@ table.ex tr.pick:hover td,table.ex tr.on td{background:var(--soft)}
           <button type="button" id="wp" aria-label="Plus 2.5 kilograms">+2.5</button>
         </div>
       </div>
-      <div class="grid3">
+      <div class="grid2">
         <div class="field"><label class="label" for="sets">Sets</label><input id="sets" type="number" inputmode="numeric" min="1" value="3"></div>
         <div class="field"><label class="label" for="reps">Reps</label><input id="reps" type="number" inputmode="numeric" min="1" value="10"></div>
-        <div class="field"><label class="label" for="date">Noted on</label><input id="date" type="date"></div>
-      </div>
+        </div>
+      <details><summary>Date and note</summary><div class="stack" style="margin-top:12px">
+      <div class="field"><label class="label" for="date">Noted on</label><input id="date" type="date"></div>
       <div class="hint" id="dayhint"></div>
       <div class="field"><label class="label" for="nt">Note (optional)</label><input id="nt" placeholder="Felt heavy, paused reps, new grip…"></div>
+      </div></details>
       <button class="btn" type="submit">Save entry</button>
     </form>
     <div>
@@ -174,9 +175,9 @@ table.ex tr.pick:hover td,table.ex tr.on td{background:var(--soft)}
 (function(){
 'use strict';
 const SPLITS={
-  ct:{name:'Chest & Tricep',short:'CT',ex:['Bench press','Incline dumbbell press','Cable fly','Pec deck','Tricep pushdown','Overhead tricep extension','Skull crusher','Dips']},
-  bb:{name:'Back & Bicep',short:'BB',ex:['Lat pulldown','Barbell row','Seated cable row','Pull-up','Deadlift','Barbell curl','Hammer curl','Preacher curl']},
-  sl:{name:'Shoulder & Leg',short:'SL',ex:['Overhead press','Lateral raise','Rear delt fly','Squat','Leg press','Romanian deadlift','Leg extension','Leg curl','Calf raise']}
+  ct:{name:'Chest & Tricep',short:'CT',groups:[['Chest',['Bench press','Incline press','Cable fly']],['Tricep',['Pushdown','Overhead rope extension']]]},
+  bb:{name:'Back & Bicep',short:'BB',groups:[['Back',['Lat pulldown','Rower','T-bar row']],['Bicep',['Support curl','Bench curl','Curl','Hammer curl']]]},
+  sl:{name:'Shoulder',short:'SH',groups:[['Shoulder',['Shoulder press','Lateral raise','Face pull']]]}
 };
 const KEYS=['ct','bb','sl'];
 const LS='lift-ledger-v1';
@@ -237,13 +238,17 @@ function sessions(){
 
 /* ---------- log view ---------- */
 function buildSplitPick(){
-  $('#splitPick').innerHTML=KEYS.map(k=>`<button type="button" class="${k}" style="--c:var(--${k})" data-k="${k}" aria-pressed="${k===split}"><b>${esc(SPLITS[k].name.replace(' & ',' + '))}</b><span>${SPLITS[k].ex.length} presets</span></button>`).join('');
-  $('#splitPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{split=b.dataset.k;buildSplitPick();buildDatalist();lastHint()});
+  $('#splitPick').innerHTML=KEYS.map(k=>`<button type="button" class="${k}" style="--c:var(--${k})" data-k="${k}" aria-pressed="${k===split}"><b>${esc(SPLITS[k].name.replace(' & ',' + '))}</b><span>${SPLITS[k].groups.flatMap(g=>g[1]).length} exercises</span></button>`).join('');
+  $('#splitPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{split=b.dataset.k;buildSplitPick();$('#ex').value='';$('#w').value='';buildExPick();lastHint()});
 }
-function buildDatalist(){
-  const own=entries.filter(e=>e.split===split).map(e=>e.exercise);
-  const list=[...new Set([...own,...SPLITS[split].ex])];
-  $('#exlist').innerHTML=list.map(x=>`<option value="${esc(x)}">`).join('');
+function buildExPick(){
+  const sel=$('#ex').value;
+  $('#exPick').innerHTML=SPLITS[split].groups.map(([g,list])=>`<div><div class="label" style="margin-bottom:6px">${g}</div><div class="chips">${list.map(x=>`<button type="button" class="chip" data-x="${esc(x)}" aria-pressed="${x===sel}">${esc(x)}</button>`).join('')}</div></div>`).join('');
+  $('#exPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    $('#ex').value=b.dataset.x;const l=lastFor(b.dataset.x);
+    $('#w').value=l?l.weight:'';$('#sets').value=l?l.sets:3;$('#reps').value=l?l.reps:10;
+    buildExPick();lastHint();
+  });
 }
 function lastFor(name){
   const k=name.trim().toLowerCase();
@@ -252,7 +257,7 @@ function lastFor(name){
 }
 function lastHint(){
   const n=$('#ex').value;const el=$('#last');
-  if(!n.trim()){el.textContent='Last time for this exercise shows here.';return}
+  if(!n.trim()){el.textContent='Choose an exercise.';return}
   const l=lastFor(n);
   el.textContent=l?`Last noted: ${fmt(l.weight)} kg × ${l.sets}×${l.reps} on ${full(l.date)}.`:'First time logging this one.';
 }
@@ -277,26 +282,21 @@ function bindDel(root){
 }
 function toast(m){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 function initForm(){
-  $('#date').value=todayStr();dayHint();buildSplitPick();buildDatalist();lastHint();
+  $('#date').value=todayStr();dayHint();buildSplitPick();buildExPick();lastHint();
   $('#date').addEventListener('input',()=>{dateTouched=true;dayHint()});
-  $('#ex').addEventListener('input',lastHint);
-  $('#ex').addEventListener('change',()=>{
-    const l=lastFor($('#ex').value);
-    if(l&&!$('#w').value){$('#w').value=l.weight;$('#sets').value=l.sets;$('#reps').value=l.reps}
-  });
   const step=d=>{const v=parseFloat($('#w').value)||0;$('#w').value=Math.max(0,v+d)};
   $('#wm').onclick=()=>step(-2.5);$('#wp').onclick=()=>step(2.5);
   $('#form').addEventListener('submit',async ev=>{
     ev.preventDefault();
     const ex=$('#ex').value.trim(),w=parseFloat($('#w').value);
-    if(!ex||isNaN(w)){toast('Add an exercise and a weight.');return}
+    if(!ex||isNaN(w)){toast('Choose an exercise and enter a weight.');return}
     const now=Date.now();
     const entry={id:'e'+now.toString(36)+Math.random().toString(36).slice(2,6),split,exercise:ex,weight:w,
       sets:Math.max(1,parseInt($('#sets').value)||1),reps:Math.max(1,parseInt($('#reps').value)||1),
       date:dateTouched?($('#date').value||todayStr()):todayStr(),note:$('#nt').value.trim(),createdAt:now};
     try{await putEntry(entry)}catch(e){toast('Could not save. You may have view-only access.');return}
     toast(`Saved ${ex} · ${fmt(w)} kg`);
-    $('#ex').value='';$('#w').value='';$('#nt').value='';lastHint();$('#ex').focus();
+    $('#ex').value='';$('#w').value='';$('#nt').value='';buildExPick();lastHint();
   });
 }
 
@@ -307,7 +307,7 @@ function renderHistory(){
   $('#hfilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{hFilter=b.dataset.k;renderHistory()});
   const q=hQuery.trim().toLowerCase();
   const list=entries.filter(e=>(hFilter==='all'||e.split===hFilter)&&(!q||e.exercise.toLowerCase().includes(q)));
-  if(!entries.length){$('#hlist').innerHTML=emptyHtml('Nothing logged yet','Every entry you save appears here with the date and weekday you noted it.');bindSample();return}
+  if(!entries.length){$('#hlist').innerHTML=emptyHtml('Nothing logged yet','Every entry you save appears here with the date and weekday you noted it.');return}
   if(!list.length){$('#hlist').innerHTML='<div class="card note">No entries match that filter.</div>';return}
   const m=new Map();
   list.forEach(e=>{const k=e.date+'|'+e.split;if(!m.has(k))m.set(k,{date:e.date,split:e.split,at:0,items:[]});const g=m.get(k);g.items.push(e);g.at=Math.max(g.at,e.createdAt)});
@@ -317,8 +317,7 @@ function renderHistory(){
 }
 
 /* ---------- analysis ---------- */
-function emptyHtml(t,s){return `<div class="card empty"><h2>${esc(t)}</h2><div>${esc(s)}</div><button class="btn ghost" data-sample>Try with sample entries</button></div>`}
-function bindSample(){document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=addSamples)}
+function emptyHtml(t,s){return `<div class="card empty"><h2>${esc(t)}</h2><div>${esc(s)}</div></div>`}
 function niceTicks(lo,hi,n){
   const raw=(hi-lo)/n;const p=Math.pow(10,Math.floor(Math.log10(raw)));
   const step=[1,2,2.5,5,10].map(x=>x*p).find(s=>s>=raw)||raw;
@@ -326,7 +325,7 @@ function niceTicks(lo,hi,n){
 }
 function renderAnalysis(){
   const root=$('#analysis');
-  if(!entries.length){root.innerHTML=emptyHtml('Nothing to analyse yet','Log a few entries and your progress per exercise shows up here, ordered by entry number rather than calendar date.');bindSample();return}
+  if(!entries.length){root.innerHTML=emptyHtml('Nothing to analyse yet','Log a few entries and your progress per exercise shows up here, ordered by entry number rather than calendar date.');return}
   const exs=exList().sort((a,b)=>KEYS.indexOf(a.split)-KEYS.indexOf(b.split)||a.name.localeCompare(b.name));
   if(!aEx||!exs.find(x=>x.name.toLowerCase()===aEx))aEx=exs.slice().sort((a,b)=>b.list.length-a.list.length)[0].name.toLowerCase();
   const cur=exs.find(x=>x.name.toLowerCase()===aEx);
@@ -431,23 +430,6 @@ function drawChart(pts,k,mLabel){
   wrap.onpointermove=move;wrap.onpointerdown=move;wrap.onpointerleave=out;
 }
 
-/* ---------- samples ---------- */
-async function addSamples(){
-  const plan={ct:[['Bench press',[40,42.5,42.5,45,47.5]],['Tricep pushdown',[20,22.5,22.5,25,25]]],
-    bb:[['Lat pulldown',[45,47.5,50,50,52.5]],['Barbell curl',[20,20,22.5,22.5,25]]],
-    sl:[['Squat',[50,55,57.5,60,65]],['Lateral raise',[6,6,8,8,8]]]};
-  const seq=['ct','bb','sl','bb','ct','sl','sl','ct','bb','sl','ct','bb','ct','sl','bb'];
-  const ago=[63,60,55,52,47,44,41,36,32,27,22,18,12,8,3];
-  const idx={ct:0,bb:0,sl:0};const base=Date.now()-100000;const out=[];
-  seq.forEach((k,s)=>{
-    const i=Math.min(idx[k]++,4);const d=new Date();d.setDate(d.getDate()-ago[s]);
-    const ds=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-    plan[k].forEach(([n,w],j)=>out.push({id:'s'+s+'x'+j+k,split:k,exercise:n,weight:w[i],sets:3,reps:j?12:8+(i%3),date:ds,note:'',createdAt:base+s*100+j,sample:true}));
-  });
-  try{for(const e of out){if(store.db)await store.db.collection('logs').doc(e.id).set(e);else entries.push(e)}
-    if(!store.db){entries.sort((a,b)=>a.createdAt-b.createdAt);saveLocal();renderAll()}}
-  catch(e){toast('Could not add samples.')}
-}
 async function clearSamples(){
   const ids=entries.filter(e=>e.sample).map(e=>e.id);
   try{if(store.db){for(const id of ids)await store.db.collection('logs').doc(id).delete()}
@@ -460,8 +442,8 @@ function renderBanner(){
   $('#banner').innerHTML=has?'<div class="banner"><span>Sample entries are showing. They are not your lifts.</span><button class="btn ghost" id="clr">Clear samples</button></div>':'';
   if(has)$('#clr').onclick=clearSamples;
 }
-function renderAll(){renderBanner();buildDatalist();lastHint();recent();renderHistory();renderAnalysis();
-  const s=sessions();$('#subline').textContent=entries.length?`${entries.length} entries · ${s.length} sessions · last noted ${full(entries[entries.length-1].date)}`:'Chest & tricep · Back & bicep · Shoulder & leg'}
+function renderAll(){renderBanner();lastHint();recent();renderHistory();renderAnalysis();
+  const s=sessions();$('#subline').textContent=entries.length?`${entries.length} entries · ${s.length} sessions · last noted ${full(entries[entries.length-1].date)}`:'Chest & tricep · Back & bicep · Shoulder'}
 function route(){
   const t=['log','history','analysis'].includes(location.hash.slice(1))?location.hash.slice(1):'log';
   ['log','history','analysis'].forEach(k=>{$('#v-'+k).hidden=k!==t});
