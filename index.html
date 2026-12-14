@@ -650,12 +650,15 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 */
+@media(max-width:760px){
+ #splitPick button i{grid-column:1/-1;justify-self:center}
+}
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="intro">
-    <div><div class="today"><time></time></div><h1 id="title">Workout log</h1></div>
+    <div><div class="today"><time></time></div><h1 id="title">GYM</h1></div>
     <nav class="tabs" aria-label="Sections">
     <a href="#log" data-tab="log"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m3-8v12m3-10v8m0-4h8m0-4v8m3-10v12m3-8v4"/></svg>Log</a>
     <a href="#history" data-tab="history"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/></svg>History</a>
@@ -789,7 +792,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     
     /* ---------- log view ---------- */
     function buildSplitPick(){
-      $('#splitPick').innerHTML=KEYS.map(k=>`<button type="button" class="${k}" style="--c:var(--${k})" data-k="${k}" aria-pressed="${k===split}"><i aria-hidden="true"></i><b>${esc(SPLITS[k].name.replace(' & ',' + '))}</b><span>${SPLITS[k].groups.flatMap(g=>g[1]).length} exercises</span></button>`).join('');
+      $('#splitPick').innerHTML=KEYS.map(k=>`<button type="button" class="${k}" style="--c:var(--${k})" data-k="${k}" aria-pressed="${k===split}"><i aria-hidden="true"></i><b>${esc(SPLITS[k].name.replace(' & ',' + '))}</b></button>`).join('');
       $('#splitPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{split=b.dataset.k;$('#splitPick').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ex').value='';$('#w').value='';buildExPick();lastHint()});
     }
     function buildExPick(){
@@ -1029,7 +1032,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       $('#setSum').textContent=logged.reduce((n,e)=>n+e.sets,0);
       $('#volume').textContent=logged.reduce((n,e)=>n+vol(e),0).toLocaleString('en-IN',{maximumFractionDigits:1});
       const counts=KEYS.map(k=>SPLITS[k].groups.flatMap(g=>g[1]).length);
-      $('#bars').innerHTML=KEYS.map((k,i)=>`<div class="${k}" title="${esc(SPLITS[k].name)}"><b>${counts[i]}</b><i style="height:${counts[i]*7}px"></i>${SPLITS[k].short}</div>`).join('');
+      $('#bars').innerHTML=KEYS.map((k,i)=>`<div class="${k}" title="${esc(SPLITS[k].name)}"><i style="height:${counts[i]*7}px"></i>${SPLITS[k].short}</div>`).join('');
     }
     function renderAll(){updateSummary();renderBanner();lastHint();recent();renderHistory();renderAnalysis();
       const s=sessions();$('#subline').textContent=entries.length?`${entries.length} entries · ${s.length} sessions · last noted ${full(entries[entries.length-1].date)}`:'Chest & tricep · Back & bicep · Shoulder'}
@@ -1037,7 +1040,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const t=['log','history','analysis'].includes(location.hash.slice(1))?location.hash.slice(1):'log';
       ['log','history','analysis'].forEach(k=>{$('#v-'+k).hidden=k!==t});
       document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.tab===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-      $('#title').textContent={log:'Workout log',history:'History',analysis:'Analysis'}[t];
+      $('#title').textContent={log:'GYM',history:'History',analysis:'Analysis'}[t];
       if(t==='analysis')renderAnalysis();
     }
     window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
