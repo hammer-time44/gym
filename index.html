@@ -64,16 +64,14 @@ button:active{transform:scale(.98)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 svg:not(.chartwrap svg,table svg){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .top{border-bottom:1px solid var(--line);background:#101113;padding-top:env(safe-area-inset-top)}
-.top .wrap,.intro,.brand,.tabs,.tabs a,#storeMode,.today,h2,summary,.btn{display:flex;align-items:center;gap:10px}
+.top .wrap,.intro,.brand,.tabs,.tabs a,.today,h2,summary,.btn{display:flex;align-items:center;gap:10px}
 .top .wrap,.intro{justify-content:space-between}
 .brand{font:var(--display);font-size:36px;font-weight:800;letter-spacing:-1px}
 .tabs{gap:30px}
 .tabs a{height:76px;text-decoration:none;color:var(--mute);font-weight:600;padding:0 9px;border-bottom:3px solid transparent;padding-top:3px}
 .tabs a:hover,summary:hover{color:white}
 .tabs a[aria-current]{color:var(--acc);border-color:currentColor}
-#storeMode,.today,.hint,.note,.sr{font-size:14px;color:var(--mute)}
-#storeMode{font-size:13px;gap:8px}
-#storeMode:before{content:'';width:7px;height:7px;border-radius:100%;background:var(--acc)}
+.today,.hint,.note,.sr{font-size:14px;color:var(--mute)}
 .intro{margin:36px 0 26px}
 h1,h2,p{margin:0}
 h1,.split-pick b{font:var(--display);text-transform:uppercase}
@@ -324,9 +322,6 @@ body{letter-spacing:-.025em}
 h1,.split-pick b{font:700 1em/1.1 'DM Sans',sans-serif;letter-spacing:-.04em;text-transform:none}
 h1{font-size:46px;letter-spacing:-.065em}
 h2{font-size:20px;letter-spacing:-.045em}
-footer{display:flex;gap:18px;align-items:center;margin:26px 0 0;border-top:1px solid #272727;padding-top:18px;color:var(--mute)}
-footer p{margin:0;font-size:13px}
-#storeMode{margin-left:auto}
 @media(min-width:761px){
  .tabs{gap:4px;border:1px solid var(--line);border-radius:40px;background:var(--panel);padding:5px;box-shadow:var(--edge)}
  .tabs a{height:44px;border:none;border-radius:32px;padding:0 18px;font-size:14px;gap:8px}
@@ -413,8 +408,6 @@ footer p{margin:0;font-size:13px}
  .step,.weight{padding:3px}
  .step button{width:42px}
  .step button,.weight button{border-radius:17px}
- footer{flex-wrap:wrap;gap:8px}
- footer p{order:3;width:100%}
 }
 @media(max-width:374px){
  .split-pick button{padding-inline:2px}
@@ -689,7 +682,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <section id="v-analysis" class="stack" hidden>
     <div id="analysis" class="stack"></div>
   </section>
-  <footer><strong>GYM</strong><p id="subline">Chest &amp; tricep · Back &amp; bicep · Shoulder</p><span id="storeMode" role="status"></span></footer>
 </main>
 <script>
 (function(){
@@ -729,17 +721,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     async function boot(){
       setEntries(loadLocal());
-      $('#storeMode').textContent='Saved in this browser';
       try{
         const db=await window.claude?.use?.('db');
         if(db){
           store.db=db;store.mode='db';
-          $('#storeMode').textContent='Saved to your page';
-          let t=setTimeout(()=>{$('#storeMode').textContent='Can’t reach saved data yet'},10000);
           db.collection('logs').onSnapshot(snap=>{
-            clearTimeout(t);
+            
             setEntries(snap.docs.map(d=>({id:d.id,...d.data()})));
-          },err=>{clearTimeout(t);store.db=null;$('#storeMode').textContent='Saved in this browser'});
+          },err=>{store.db=null});
         }
       }catch(e){}
     }
@@ -986,7 +975,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if(has)$('#clr').onclick=clearSamples;
     }
     function renderAll(){renderBanner();lastHint();recent();renderHistory();renderAnalysis();
-      const s=sessions();$('#subline').textContent=entries.length?`${entries.length} entries · ${s.length} sessions · last noted ${full(entries[entries.length-1].date)}`:'Chest & tricep · Back & bicep · Shoulder'}
+    }
     function route(){
       const t=['log','history','analysis'].includes(location.hash.slice(1))?location.hash.slice(1):'log';
       ['log','history','analysis'].forEach(k=>{$('#v-'+k).hidden=k!==t});
