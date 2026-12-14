@@ -2,8 +2,7 @@
 <meta charset="utf-8">
 <title>Gym</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:search" content="A personal gym logbook for a three-way split: chest and tricep, back and bicep, shoulder. Log exercise, weight, sets and reps with the date you noted it, browse a history that shows the weekday of each entry, and read an analysis of progress ordered by entry number instead of calendar date. Also called a workout tracker or strength log.">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A personal gym" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;800&display=swap">
 <style>
 :root{--bg:#eeedf6;--surface:#fff;--ink:#17132e;--mute:#66627f;--line:#d6d3e8;--soft:#f0eff8;--ct:#d93654;--bb:#087f74;--sl:#a85d00;--brand:#3b24c9;--lime:#d4f53c;--bar:#17132e;color-scheme:light}
@@ -81,6 +80,21 @@ summary{color:var(--ink);font-weight:700}
 .barbell{display:flex;align-items:center;justify-content:center;height:76px;gap:3px}
 .barbell i{width:11px;border-radius:4px;background:var(--brand);border:1px solid var(--ink)}
 .barbell b{width:min(34%,150px);height:8px;background:var(--mute);border-radius:4px}
+
+:root,:root[data-theme],:root:not([data-theme="light"]){--bg:#0b0c10;--surface:#1a1c23;--ink:#f4f6fb;--mute:#a3a8b8;--line:#ffffff24;--soft:#ffffff12;--ct:#ff7a90;--bb:#4be3b0;--sl:#ffb65c;--brand:#4c8dff;--lime:#dbe9ff;color-scheme:dark}
+body{min-height:100vh;background:radial-gradient(60vmax 45vmax at 0 0,#2a4fd066,transparent 70%),radial-gradient(55vmax 45vmax at 100% 40%,#7a2fc455,transparent 70%),radial-gradient(60vmax 45vmax at 20% 100%,#0f8f7a4d,transparent 70%),var(--bg);background-attachment:fixed}
+header.top,.card,.day,nav.tabs,.banner{background:linear-gradient(145deg,#ffffff1f,#ffffff08 45%,#ffffff0f);border:1px solid #ffffff1f;box-shadow:inset 0 1px 0 #ffffff4d,inset 0 -1px 0 #ffffff14,0 18px 45px #0007;-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8)}
+header.top::after{border-color:#ffffff14;box-shadow:inset 0 2px 3px #fff8,0 0 40px #4c8dff66}
+nav.tabs a[aria-current]{background:#ffffff26;color:#fff;box-shadow:inset 0 1px 0 #fff8,0 4px 14px #0006}
+.split-pick button,.chip,.weight button,.stat,.field input,.field select,.seg{background:#ffffff0f;color:var(--ink);border:1px solid #ffffff1c;box-shadow:inset 0 1px 0 #ffffff29}
+.field .weight input{background:none;border:0;box-shadow:none}
+.split-pick button{border-top:1px solid #ffffff1c}.split-pick b{color:var(--c)}
+.split-pick button[aria-pressed="true"]{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 40%,transparent),#ffffff0a);border-color:var(--c);color:#fff;box-shadow:inset 0 1px 0 #fff6,0 0 26px color-mix(in srgb,var(--c) 45%,transparent)}
+.split-pick button[aria-pressed="true"] b,.split-pick button[aria-pressed="true"] span{color:#fff}
+.chip[aria-pressed="true"],.btn:not(.ghost){background:linear-gradient(180deg,#6aa5ffcc,#2f6be6cc);color:#fff;border:1px solid #cfe0ff88;box-shadow:inset 0 1px 0 #fff9,0 0 28px #4c8dff66}
+.seg button[aria-pressed="true"]{background:#ffffff26;color:#fff}
+.meter{position:relative;height:72px;border-radius:18px;border:1px solid #ffffff1c;background:radial-gradient(#ffffff1f 1px,transparent 1.5px) 0 0/8px 8px,#0006}
+.meter i{position:absolute;inset:-1px auto -1px -1px;width:0;border-radius:18px;transition:width .4s;background:radial-gradient(#fff 35%,transparent 45%) 0 0/7px 7px,linear-gradient(90deg,#3f7bff,#e8f1ff 85%,#5dffb0);box-shadow:0 0 30px #9cc0ff99}
 </style>
 
 <div class="wrap">
@@ -110,7 +124,7 @@ summary{color:var(--ink);font-weight:700}
       </div>
       <div class="field">
         <label class="label" for="w">Weight (kg)</label>
-        <div class="barbell" id="barbell" aria-hidden="true"><b></b></div>
+        <div class="meter" aria-hidden="true"><i id="fill"></i></div>
         <div class="weight">
           <button type="button" id="wm" aria-label="Minus 2.5 kilograms">−2.5</button>
           <input id="w" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0" required>
@@ -232,9 +246,7 @@ function lastFor(name){
   return l[l.length-1];
 }
 function plates(){
-  let r=(parseFloat($('#w').value)||0)/2;const p=[];
-  for(const [kg,h] of [[20,72],[15,62],[10,52],[5,40],[2.5,30],[1.25,22]])while(r>=kg&&p.length<8){p.push(`<i style="height:${h}px"></i>`);r-=kg}
-  $('#barbell').innerHTML=p.slice().reverse().join('')+'<b></b>'+p.join('');
+  $('#fill').style.width=Math.min(100,parseFloat($('#w').value)||0)+'%';
 }
 function lastHint(){
   plates();
